@@ -1,0 +1,7 @@
+# Folio artwork
+
+The built-in image generation tool produced the original still for [ridges.webp](../public/ridges.webp). It was encoded as WebP for local delivery. The logo and all financial charts are original SVGs.
+
+## Generation prompt
+
+Use case: stylized-concept. A square edge-to-edge tranquil landscape background illustration for an elegant Apple-inspired personal finance app. No typography or UI, only fine art. Above all: the top 56% of this square is unbroken almost uniform very pale airy mint green sky (#e7f5ef), completely empty for later dark text overlay. Scene entirely in bottom 44%: softly illuminated layers of blue-green, teal to emerald misty alpine forested ridges rolling one behind the other, with a narrow glistening calm lake or river winding into the distance, tiny silhouetted pines on right foreground and tiny flock of 3 swifts in flight over lake on middle-right. Small warm pale butter-yellow rising sun low in the luminous sky on right at about 78% across and 61% down. Darkest pines in lower right corner. Breathtaking atmospheric perspective, refined premium contemporary Japanese landscape print meets richly textured editorial gouache, gently grainy dappled matte paper texture, slightly graphic simplified forms with intricate tiny pine details, calm luminous sunrise, soft light filtering through. Generous wide vista. No buildings, no people, no borders, no speckles in sky, no words, no interface.
