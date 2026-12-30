@@ -1,0 +1,12 @@
+name = "folio-personal"
+main = "out/worker.js"
+compatibility_date = "2026-01-01"
+[vars]
+PLAID_ENV = "sandbox"
+[[durable_objects.bindings]]
+name = "OWNER"
+class_name = "Owner"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Owner"]
+
