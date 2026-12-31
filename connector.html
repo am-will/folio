@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="stylesheet" href="guide.css" />
+    <link rel="icon" href="folio.svg" />
+    <title>Connect through Plaid · Folio</title>
+  </head>
+  <body>
+    <nav>
+      <b><img src="folio.svg" alt="" />Folio</b>
+      <div>
+        <a href="start.html">Get started</a><a href="connector.html">Bank sync</a
+        ><a href="privacy.html">Privacy</a>
+      </div>
+    </nav>
+    <main>
+      <header>
+        <small>Optional bank sync</small>
+        <h1>Connect through Plaid</h1>
+        <p>
+          Use a private connector for one person. You can run it locally or deploy it once so daily use stays
+          in Chrome.
+        </p>
+      </header>
+      <section>
+        <h2>Before you start</h2>
+        <p>
+          The extension requests the Transactions product only. It has no money movement or bank-editing
+          tools. <a href="https://plaid.com/docs/api/">Plaid’s API</a> uses confidential credentials. Only
+          your connector receives the Plaid developer secret and long-lived bank access tokens. The extension
+          stores a separate pairing key inside its encrypted workspace.
+        </p>
+        <aside>
+          <b>One connector per owner.</b> Anyone with the pairing key can read your bank feed and manage
+          connections. Keep the entire settings file private. Never share a deployment or its pairing key as
+          part of a public release.
+        </aside>
+        <ol>
+          <li>
+            Check
+            <a href="https://support.plaid.com/hc/en-us/articles/39994173227159-What-is-the-Plaid-Trial-plan"
+              >Plaid Trial eligibility and limits</a
+            >. Eligible US and Canadian projects get up to ten production Items across the project. An Item is
+            a login connection that may cover several accounts. Duplicates count and deleting an Item does not
+            free its slot. Verify your current plan with Plaid.
+          </li>
+          <li>
+            Start with <a href="https://dashboard.plaid.com/">Plaid Sandbox</a> and fictional accounts. A live
+            project and supported institutions are required for real records. Use USD or CAD in Folio.
+            Accounts and transactions in another currency are skipped. Investment trades and holdings are
+            outside this integration.
+          </li>
+          <li>
+            Unzip <b>Folio-Connector.zip</b> in a private folder outside your extension and shared drives.
+            Install <a href="https://nodejs.org/">Node.js 24.10 or newer</a>. Run the commands below from the
+            connector folder. Choose one option.
+          </li>
+        </ol>
+      </section>
+      <section>
+        <h2>Option 1 · Keep the connector on this computer</h2>
+        <p>Create a private configuration file with separate random pairing and storage keys.</p>
+        <pre>node init.mjs local</pre>
+        <p>
+          Open <code>folio-local.env</code> in a text editor. Fill in <code>PLAID_CLIENT_ID</code> and your
+          sandbox <code>PLAID_SECRET</code>. Leave the generated keys intact. Restrict access to your
+          operating system account. Start the connector.
+        </p>
+        <pre>node --env-file=folio-local.env out/connector.mjs</pre>
+        <p>
+          Use <code>http://127.0.0.1:48731</code> in Folio. The service listens only on this computer. Press
+          <b>Ctrl+C</b> in its terminal to stop it. Restart it only when you want to link, disconnect or sync.
+          You can choose manual sync in Settings.
+        </p>
+        <p>
+          Connection records are encrypted in <code>~/.folio/sandbox/connector.enc</code> or
+          <code>~/.folio/production/connector.enc</code>. Keep your storage key secure and backed up
+          separately from the encrypted file. Losing it can prevent disconnecting or refreshing a link from
+          the connector. Protect the settings file with file permissions and device encryption.
+        </p>
+      </section>
+      <section>
+        <h2>Option 2 · Use a private Cloudflare Worker</h2>
+        <p>
+          This option avoids a local background process. It requires a Cloudflare account. The Worker handles
+          bank data in transit and stores connection records, including access tokens, in a Durable Object on
+          Cloudflare. Check current terms and possible charges for both providers.
+        </p>
+        <pre>node init.mjs worker</pre>
+        <p>
+          Fill in the two empty Plaid fields in <code>folio-worker.env</code>. Set a unique Worker name in
+          <code>wrangler.toml</code>, retaining <code>PLAID_ENV = "sandbox"</code>. After reviewing the code
+          and trusting the hosting provider, authenticate and deploy from the private folder.
+        </p>
+        <pre>
+npx wrangler@4 login
+npx wrangler@4 deploy --secrets-file folio-worker.env</pre
+        >
+        <p>
+          Use the HTTPS origin Wrangler prints. Keep secrets in the private environment file and
+          <a href="https://developers.cloudflare.com/workers/configuration/secrets/">Worker secrets</a>,
+          outside <code>wrangler.toml</code>. Avoid request-body logging. Protect your Cloudflare account and
+          restrict which administrators can change your Worker. Deleting a deployment does not revoke bank
+          authorization.
+        </p>
+      </section>
+      <section>
+        <h2>Finish in Folio</h2>
+        <ol>
+          <li>
+            Open <b>Accounts → Connect with Plaid</b>. Enter the connector origin, copy only the value of
+            <code>FOLIO_PAIRING_KEY</code> from your settings file and select your institution country. Trust
+            only your own connector. Approve the host permission.
+          </li>
+          <li>
+            Check the environment shown. Select <b>Start secure connection → Open Plaid sign-in</b>.
+            Authentication happens in
+            <a href="https://plaid.com/docs/link/hosted-link/">Plaid Hosted Link</a> or on your bank’s site.
+            Never paste bank passwords into Folio.
+          </li>
+          <li>
+            Return to Folio and choose <b>I’ve finished · Check status</b>. If history is still processing,
+            sync again later. Repeat only for other logins. Reconnect an existing institution if it needs
+            authentication.
+          </li>
+          <li>
+            Select <b>Disconnect</b> before retiring a connector. This requests removal of the bank
+            connection. Local records remain until you explicitly remove them. Revoking access or deleting
+            local records does not remove older exports or backups.
+          </li>
+        </ol>
+        <aside>
+          <b>Moving to live data?</b> Keep test data separate. Use a fresh Chrome profile and distinct
+          connector settings, keys and production credentials. Set <code>PLAID_ENV</code> to
+          <code>production</code> in the local environment file or Worker configuration. Use a different
+          Worker name for production. Never point an existing connector’s storage at a different project or
+          environment.
+        </aside>
+        <p>
+          After restoring a backup, pair the original connector again. For pairing key rotation, replace the
+          key on the same connector, restart or redeploy, then use
+          <b>Accounts → Add institution → Update connector address or pairing key</b>. You do not need to
+          relink your bank.
+        </p>
+      </section>
+    </main>
+    <footer>Folio · Personal finance for desktop Chrome · 1.0</footer>
+  </body>
+</html>

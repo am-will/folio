@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="stylesheet" href="guide.css" />
+    <link rel="icon" href="folio.svg" />
+    <title>Your first look at Folio · Folio</title>
+  </head>
+  <body>
+    <nav>
+      <b><img src="folio.svg" alt="" />Folio</b>
+      <div>
+        <a href="start.html">Get started</a><a href="connector.html">Bank sync</a
+        ><a href="privacy.html">Privacy</a>
+      </div>
+    </nav>
+    <main>
+      <header>
+        <small>Start here</small>
+        <h1>Your first look at Folio</h1>
+        <p>
+          Explore with sample data, then add your own records. A browser tab is all you need for the
+          dashboard, CSV imports and offline analysis.
+        </p>
+      </header>
+      <section>
+        <h2>Open it in Chrome</h2>
+        <ol>
+          <li>
+            Keep the unpacked <code>dist</code> folder in a permanent location. If someone shared
+            <code>Folio.zip</code>, unzip it first. Use a copy from a source you trust.
+          </li>
+          <li>
+            On your computer, type <code>chrome://extensions</code> in the address bar. Enable
+            <b>Developer mode</b>, choose <b>Load unpacked</b> and select the folder containing
+            <code>manifest.json</code>.
+          </li>
+          <li>
+            Folio opens directly in a tab. You can pin it from Chrome’s Extensions menu and click its icon to
+            reopen it later.
+          </li>
+        </ol>
+        <aside>
+          <b>Done for the day?</b> Close the Folio tab. Your personal workspace locks and analysis, reports
+          and syncing stop. A separate model server, connector or agent bridge has its own lifecycle.
+        </aside>
+        <p>
+          For updates, back up first. Replace the files in the same folder and click Reload on Folio’s tile.
+          Removing an extension can erase its local data.
+        </p>
+      </section>
+      <section>
+        <h2>Try it before connecting anything</h2>
+        <p>
+          The demo uses fictional transactions. Change a month, select a point on the spending curve or open a
+          category to see which purchases drive a total.
+        </p>
+        <ul>
+          <li>
+            Choose <b>Ask Folio</b> and try “What changed since last month?” or “Graph my spending over six
+            months.” Use <b>See transactions</b> to check the answer.
+          </li>
+          <li>Open <b>Chart studio</b> to adjust a template, save a PNG or pin the chart to Overview.</li>
+          <li>
+            Open <b>Recurring</b> to review repeat charges. Ignore false matches. Ignoring a charge never
+            cancels the subscription.
+          </li>
+          <li>
+            Try a suggested budget or move the slider under <b>Goals</b> to explore a different savings
+            timeline.
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Create your private workspace</h2>
+        <p>
+          Select <b>Set up Folio</b>. Choose one currency, your institution target from 1 to 10, and the
+          topics you care about. The target applies to Plaid connections. Imported accounts are separate.
+        </p>
+        <h3>Unlock with a passkey</h3>
+        <p>
+          Save a unique recovery passphrase of at least 12 characters, or turn on passkey setup and choose
+          <b>Generate a recovery key instead</b>. Store the key in a password manager. Use it in the
+          passphrase field for recovery. Enable <b>Set up a passkey</b> and approve both the creation and
+          verification prompts. You can also use <b>Settings → Security &amp; backups → Add passkey</b> later.
+        </p>
+        <p>
+          Your provider must support
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API/WebAuthn_extensions#prf"
+            >WebAuthn PRF</a
+          >
+          for encrypted unlock. If verification fails or you lose the passkey, use the passphrase. Removing
+          passkey access in Folio leaves the old entry in your passkey manager until you delete it there.
+        </p>
+        <aside>
+          <b>Keep the passphrase or generated key.</b> A synced passkey alone cannot restore data on a new
+          computer. In Settings, download an encrypted <b>Backup</b> before switching devices, clearing data
+          or uninstalling. In a fresh profile choose <b>Set up Folio → Restore backup</b>. Reconnect services
+          and add a new passkey after restoring.
+        </aside>
+        <h3>Choose how to bring in transactions</h3>
+        <p>
+          <b>CSV</b> works offline. Export posted transactions for one account per file. Map date,
+          description, and signed amount or debit and credit. Purchases should be negative. Check decimal and
+          date conventions against the preview. For later imports choose the same destination and a stable
+          transaction ID if available. Reconcile totals with your statement, especially if exports overlap.
+        </p>
+        <p>
+          <b>Plaid</b> requires a private connector and supported institution. Read the
+          <a href="connector.html">connector setup guide</a> before using live data. Avoid importing the same
+          account through both methods.
+        </p>
+      </section>
+      <section>
+        <h2>Connect an optional model</h2>
+        <p>
+          Open <b>Settings → AI models</b>. Start your inference server and load a chat model. Use Detect
+          local or choose a provider. Allow Chrome access to the selected host when you trust it.
+        </p>
+        <ul>
+          <li>
+            <b>Ollama</b> uses <code>http://127.0.0.1:11434</code> and the native chat API. If your server
+            blocks the extension origin, allow only your <code>chrome-extension://</code> origin in its origin
+            settings.
+          </li>
+          <li>
+            <b>LM Studio</b> defaults to <code>http://127.0.0.1:1234/v1</code>. For llama.cpp, MLX or another
+            compatible service, enter its OpenAI-compatible base URL including <code>/v1</code>.
+          </li>
+          <li>
+            <b>Another computer</b> can serve models over your trusted local network. Use a secure
+            authenticated endpoint. LAN HTTP exposes the request to network observers.
+          </li>
+          <li>
+            <b>OpenAI</b> is a remote option with a user-provided API key. An external server can receive
+            selected financial records. No cloud service is used as an automatic fallback.
+          </li>
+        </ul>
+        <p>
+          List models or type exact IDs. Select a conversation model and optional reasoning and classification
+          models on that server. Adjust context length, temperature and instructions, then test and save. Use
+          <b>Basic</b> for models without tools. Confirm the server itself runs locally if you need local-only
+          inference.
+        </p>
+        <p>
+          For agent configuration see <b>Settings → Permissions</b> and the agent guide in the source package.
+          Pairing is optional. Review <a href="privacy.html">what leaves the tab</a> before enabling external
+          integrations.
+        </p>
+      </section>
+    </main>
+    <footer>Folio · Personal finance for desktop Chrome · 1.0</footer>
+  </body>
+</html>
