@@ -76,8 +76,9 @@
       <section>
         <h2>Create your private workspace</h2>
         <p>
-          Select <b>Set up Folio</b>. Choose one currency, your institution target from 1 to 10, and the
-          topics you care about. The target applies to Plaid connections. Imported accounts are separate.
+          Select <b>Set up Folio</b>. Choose one currency, your institution target from 1 to 25, and the
+          topics you care about. The target helps plan SimpleFIN setup. Advanced Plaid connections are capped
+          at 10. Imported accounts are separate.
         </p>
         <h3>Unlock with a passkey</h3>
         <p>
@@ -103,6 +104,11 @@
         </aside>
         <h3>Choose how to bring in transactions</h3>
         <p>
+          <b>SimpleFIN</b> lets you sync without installing another program. Open Accounts → Connect with
+          SimpleFIN. Link institutions at SimpleFIN Bridge, paste a one-time Setup Token into Folio and select
+          accounts. See the <a href="connector.html">bank sync guide</a> for details and fees.
+        </p>
+        <p>
           <b>CSV</b> works offline. Export posted transactions for one account per file. Map date,
           description, and signed amount or debit and credit. Purchases should be negative. Check decimal and
           date conventions against the preview. For later imports choose the same destination and a stable
@@ -111,7 +117,7 @@
         <p>
           <b>Plaid</b> requires a private connector and supported institution. Read the
           <a href="connector.html">connector setup guide</a> before using live data. Avoid importing the same
-          account through both methods.
+          account through multiple methods.
         </p>
       </section>
       <section>
@@ -152,6 +158,6 @@
         </p>
       </section>
     </main>
-    <footer>Folio · Personal finance for desktop Chrome · 1.0</footer>
+    <footer>Folio · Personal finance for desktop Chrome · 1.1</footer>
   </body>
 </html>

@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <link rel="stylesheet" href="guide.css" />
     <link rel="icon" href="folio.svg" />
-    <title>Connect through Plaid · Folio</title>
+    <title>Bank sync · Folio</title>
   </head>
   <body>
     <nav>
@@ -19,14 +19,58 @@
     <main>
       <header>
         <small>Optional bank sync</small>
-        <h1>Connect through Plaid</h1>
+        <h1>Connect your bank</h1>
         <p>
-          Use a private connector for one person. You can run it locally or deploy it once so daily use stays
-          in Chrome.
+          Choose SimpleFIN for a direct connection in Chrome. If you prefer to keep everything offline, select
+          Accounts → Import CSV.
         </p>
       </header>
       <section>
-        <h2>Before you start</h2>
+        <h2>SimpleFIN Bridge</h2>
+        <p>
+          SimpleFIN is a separate paid service.
+          <a href="https://beta-bridge.simplefin.org/search-institutions">Check your bank</a> and review
+          <a href="https://bridge.simplefin.org/">current pricing</a> before signing up.
+        </p>
+        <ol>
+          <li>
+            Choose <b>Accounts → Connect with SimpleFIN → Open SimpleFIN</b>. Create an account or sign in to
+            SimpleFIN, then link banks there.
+          </li>
+          <li>
+            Add an app in SimpleFIN and copy its one-time <b>Setup Token</b>. Keep it private. Return to
+            Folio, paste it and select <b>Choose accounts</b>. Allow Chrome access to the two SimpleFIN Bridge
+            hosts when prompted.
+          </li>
+          <li>
+            Review the accounts that match your currency, deselect any you want to omit and choose
+            <b>Sync</b>. Posted transactions for up to 44 days are imported. Use
+            <b>Load older transactions</b> to request another 44 days at a time. Available history depends on
+            your institution.
+          </li>
+          <li>
+            Under <b>Settings → Bank sync</b>, select Manual or a schedule. Sync runs while open and unlocked.
+            Daily is recommended. Folio limits account requests to 24 per rolling day. If you were away for
+            more than 44 days, use Load older transactions to fill the gap.
+          </li>
+          <li>
+            To add a bank later, link it on SimpleFIN and choose
+            <b>Accounts → Manage accounts → Refresh account list</b>. Save your selection. Previously imported
+            records stay available when you stop syncing an account.
+          </li>
+        </ol>
+        <aside>
+          <b>Disconnecting</b> · Choose <b>Manage accounts → Disconnect SimpleFIN → Disconnect locally</b> to
+          forget the encrypted access key. Also revoke Folio on SimpleFIN Bridge. This does not cancel
+          billing. After restoring a backup, use a new Setup Token.
+        </aside>
+      </section>
+      <section>
+        <h2>Advanced · Plaid</h2>
+        <p>
+          The remaining instructions apply only if you run a private Plaid connector. SimpleFIN needs no
+          helper.
+        </p>
         <p>
           The extension requests the Transactions product only. It has no money movement or bank-editing
           tools. <a href="https://plaid.com/docs/api/">Plaid’s API</a> uses confidential credentials. Only
@@ -111,9 +155,9 @@ npx wrangler@4 deploy --secrets-file folio-worker.env</pre
         <h2>Finish in Folio</h2>
         <ol>
           <li>
-            Open <b>Accounts → Connect with Plaid</b>. Enter the connector origin, copy only the value of
-            <code>FOLIO_PAIRING_KEY</code> from your settings file and select your institution country. Trust
-            only your own connector. Approve the host permission.
+            Open <b>Accounts → Advanced → Connect with Plaid</b>. Enter the connector origin, copy only the
+            value of <code>FOLIO_PAIRING_KEY</code> from your settings file and select your institution
+            country. Trust only your own connector. Approve the host permission.
           </li>
           <li>
             Check the environment shown. Select <b>Start secure connection → Open Plaid sign-in</b>.
@@ -147,6 +191,6 @@ npx wrangler@4 deploy --secrets-file folio-worker.env</pre
         </p>
       </section>
     </main>
-    <footer>Folio · Personal finance for desktop Chrome · 1.0</footer>
+    <footer>Folio · Personal finance for desktop Chrome · 1.1</footer>
   </body>
 </html>

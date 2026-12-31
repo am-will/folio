@@ -30,8 +30,9 @@
         <p>
           Folio stores your personal workspace in this extension’s IndexedDB, encrypted with AES-GCM. It
           contains transactions, categories, account display information, local notes, budgets, saved reports,
-          settings, and any model API key and connector pairing key you save. It does not use Chrome Sync. The
-          demo uses fictional records. Chat messages are held in memory for the current workspace session.
+          settings, and any model API key, SimpleFIN access key and Plaid connector pairing key you save. It
+          does not use Chrome Sync. The demo uses fictional records. Chat messages are held in memory for the
+          current workspace session.
         </p>
         <p>
           Your passphrase or generated recovery key protects a randomly generated encryption key. A verified
@@ -48,7 +49,21 @@
       </section>
       <section>
         <h2>When you choose a connection</h2>
-        <h3>Bank feeds</h3>
+        <h3>SimpleFIN Bridge</h3>
+        <p>
+          Folio exchanges a one-time Setup Token directly with SimpleFIN Bridge, then encrypts the resulting
+          read-only access key inside your workspace. The key is excluded from backups, agent responses and
+          model prompts. Folio requests optional HTTPS access on bridge.simplefin.org and
+          beta-bridge.simplefin.org.
+        </p>
+        <p>
+          The service may return balances, holdings and data for every linked account. Folio discards balances
+          and holdings, filters by workspace currency and account selection, and saves account labels, local
+          identifiers, posted transactions and sync status. Revoke the app on SimpleFIN to withdraw
+          authorization. Disconnecting in Folio only removes local access. See
+          <a href="https://beta-bridge.simplefin.org/info/privacy">SimpleFIN’s privacy policy</a>.
+        </p>
+        <h3>Advanced · Plaid</h3>
         <p>
           The private connector receives your pairing key and sync requests. It stores Plaid access tokens and
           connection status, processes the transaction feed and returns normalized records and display
@@ -92,8 +107,9 @@
         </p>
         <p>
           Downloaded charts, transaction CSVs and report text are unencrypted. Protect them like statements.
-          Encrypted <code>.folio</code> backups omit passkey data, connector keys and model API keys. You need
-          the original passphrase to restore one. Older copies remain usable with their original passphrase.
+          Encrypted <code>.folio</code> backups omit passkey data, SimpleFIN access keys, Plaid connector keys
+          and model API keys. You need the original passphrase to restore one. Older copies remain usable with
+          their original passphrase.
         </p>
         <p>
           Delete imported accounts from Accounts. Disconnect a linked institution before deleting its records.
@@ -103,6 +119,6 @@
         </p>
       </section>
     </main>
-    <footer>Folio · Personal finance for desktop Chrome · 1.0</footer>
+    <footer>Folio · Personal finance for desktop Chrome · 1.1</footer>
   </body>
 </html>
