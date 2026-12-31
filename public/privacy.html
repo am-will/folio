@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="stylesheet" href="guide.css" />
+    <link rel="icon" href="folio.svg" />
+    <title>Where your records go · Folio</title>
+  </head>
+  <body>
+    <nav>
+      <b><img src="folio.svg" alt="" />Folio</b>
+      <div>
+        <a href="start.html">Get started</a><a href="connector.html">Bank sync</a
+        ><a href="privacy.html">Privacy</a>
+      </div>
+    </nav>
+    <main>
+      <header>
+        <small>Data and permissions</small>
+        <h1>Where your records go</h1>
+        <p>
+          Folio works offline with imported files. Optional services receive data only through the connections
+          you set up.
+        </p>
+      </header>
+      <section>
+        <h2>On your computer</h2>
+        <p>
+          Folio stores your personal workspace in this extension’s IndexedDB, encrypted with AES-GCM. It
+          contains transactions, categories, account display information, local notes, budgets, saved reports,
+          settings, and any model API key and connector pairing key you save. It does not use Chrome Sync. The
+          demo uses fictional records. Chat messages are held in memory for the current workspace session.
+        </p>
+        <p>
+          Your passphrase or generated recovery key protects a randomly generated encryption key. A verified
+          passkey can protect a second copy of that key using a local WebAuthn PRF operation. The browser or
+          passkey provider handles your biometrics or PIN. The provider may sync a credential according to its
+          own settings. Folio receives no biometric template.
+        </p>
+        <p>
+          Locking or reloading clears Folio’s unlocked session. The default inactivity timeout is 15 minutes.
+          Lock manually on a shared computer. Chrome can suspend timers in the background. Encryption cannot
+          protect an unlocked session from someone with access to your screen, malicious installed software or
+          a compromised extension update.
+        </p>
+      </section>
+      <section>
+        <h2>When you choose a connection</h2>
+        <h3>Bank feeds</h3>
+        <p>
+          The private connector receives your pairing key and sync requests. It stores Plaid access tokens and
+          connection status, processes the transaction feed and returns normalized records and display
+          metadata. It discards balances, excludes full account numbers and replaces provider identifiers with
+          aliases. A hosted connector’s operator and hosting provider are part of this trust boundary. Plaid
+          and your institution process authentication and bank data under their own terms.
+        </p>
+        <p>
+          Bank sync can run while the workspace is unlocked. Change the frequency or set it to Manual in
+          Settings. A bank connection persists at Plaid after closing Folio. To revoke it, disconnect the
+          institution before removing the extension. Removing the extension alone does not revoke tokens.
+        </p>
+        <h3>Models</h3>
+        <p>
+          Detect local checks common model ports on 127.0.0.1 when requested. Connection tests send a sample
+          prompt. Category suggestions send a merchant name and category choices. Chat can send questions,
+          recent conversation, instructions, category names, computed totals, chart groups and up to 50
+          relevant transaction examples including dates, merchants, amounts and categories. Notes, pairing
+          keys and bank tokens are excluded from those prompts. Your chosen model server gets its own API key
+          if configured.
+        </p>
+        <p>
+          Remote inference, including LAN servers and OpenAI, requires your approval. An endpoint on your
+          computer can still forward data elsewhere. Check the server, model and its logging policy
+          independently. Folio never changes to a cloud endpoint when the chosen model fails.
+        </p>
+        <h3>Agents</h3>
+        <p>
+          A separately paired local bridge can read financial data and preferences when authorized. Additional
+          switches allow local edits and requesting bank sync. The agent can forward what it sees to its
+          provider. Only pair software you trust. End the session in Settings or close the tab.
+        </p>
+      </section>
+      <section>
+        <h2>Permissions and retention</h2>
+        <p>
+          The extension injects no content scripts and requests no access to browsing history. Chrome grants
+          optional HTTP or HTTPS host access when you connect. Host permissions may cover all ports on that
+          host. Folio sends requests to configured endpoints. To review or revoke grants, use Chrome’s
+          extension details page. No advertising or telemetry is included.
+        </p>
+        <p>
+          Downloaded charts, transaction CSVs and report text are unencrypted. Protect them like statements.
+          Encrypted <code>.folio</code> backups omit passkey data, connector keys and model API keys. You need
+          the original passphrase to restore one. Older copies remain usable with their original passphrase.
+        </p>
+        <p>
+          Delete imported accounts from Accounts. Disconnect a linked institution before deleting its records.
+          To remove the whole workspace, disconnect every institution, remove the extension and delete any
+          exported copies you no longer need. Delete the passkey separately in your provider and retire the
+          connector and its stored data. Review remote providers’ policies for copies they keep.
+        </p>
+      </section>
+    </main>
+    <footer>Folio · Personal finance for desktop Chrome · 1.0</footer>
+  </body>
+</html>

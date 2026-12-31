@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Folio — Personal finance",
+  "short_name": "Folio",
+  "version": "1.0.0",
+  "description": "Understand your spending with private budgets, interactive charts, recurring bills and optional local AI.",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtcU0WgYwW1PYpmJl4p9ym/fOzjTXjqxVR704+EZrUQsaZvp5XK1xxdMrMUwU2jYTuC59Ic6juaQm36R+XGGoTrehNjiBm2ewI0zH/+6oXGGcaLAHOrkXZpxfn0G2vUY8b3FTX/wCDNXbPf7cbm7gGKOtHncVrAyABzWEPJKUNhuyb5JDR4lYefvxANKhM05ITz0p8xN/sOKSQTAknqEGUcfEwDtwtUrBzD8UgjPyDQK1YotDhb45Mft1cdY56HoavcvxQDCfVxIogZn5BWpsAFQboEfcZCzw5uJyzzdXJ0YEY+4KMDwDyITHSgKCSWHJilKtkiTbcNSjOF1AMSV8GQIDAQAB",
+  "icons": {
+    "16": "folio16.png",
+    "32": "folio32.png",
+    "48": "folio48.png",
+    "128": "folio128.png"
+  },
+  "action": {
+    "default_title": "Open Folio"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: http:; frame-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}
