@@ -18,3 +18,17 @@ Folio*.zip
 *.env
 *.folio
 *.enc
+
+# Bank exports, local credentials and private signing material
+*.csv
+*.ofx
+*.qfx
+*.qif
+*.p12
+*.key
+*.pem
+*.crx
+*.ovpn
+backups/
+statements/
+exports/
