@@ -96,6 +96,14 @@
           for encrypted unlock. If verification fails or you lose the passkey, use the passphrase. Removing
           passkey access in Folio leaves the old entry in your passkey manager until you delete it there.
         </p>
+        <p>
+          If the manager saved a Folio passkey before setup failed, use <b>Use saved passkey</b> in Settings
+          to verify it without creating another. If saving fails, try a different method in
+          <b>Preferred passkey method</b>. Chrome may offer other options. Use the same provider for creation
+          and verification. Some providers can save a passkey without returning the encryption key Folio
+          needs. Wait for <b>Passkey verified and ready</b>
+          in Settings before relying on it. Your existing recovery passphrase still works.
+        </p>
         <aside>
           <b>Keep the passphrase or generated key.</b> A synced passkey alone cannot restore data on a new
           computer. In Settings, download an encrypted <b>Backup</b> before switching devices, clearing data
@@ -158,6 +166,6 @@
         </p>
       </section>
     </main>
-    <footer>Folio · Personal finance for desktop Chrome · 1.2.0</footer>
+    <footer>Folio · Personal finance for desktop Chrome · 1.2.1</footer>
   </body>
 </html>
