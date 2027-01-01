@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Folio — Personal finance",
   "short_name": "Folio",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Understand your spending with private budgets, interactive charts, recurring bills and optional local AI.",
   "minimum_chrome_version": "120",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtcU0WgYwW1PYpmJl4p9ym/fOzjTXjqxVR704+EZrUQsaZvp5XK1xxdMrMUwU2jYTuC59Ic6juaQm36R+XGGoTrehNjiBm2ewI0zH/+6oXGGcaLAHOrkXZpxfn0G2vUY8b3FTX/wCDNXbPf7cbm7gGKOtHncVrAyABzWEPJKUNhuyb5JDR4lYefvxANKhM05ITz0p8xN/sOKSQTAknqEGUcfEwDtwtUrBzD8UgjPyDQK1YotDhb45Mft1cdY56HoavcvxQDCfVxIogZn5BWpsAFQboEfcZCzw5uJyzzdXJ0YEY+4KMDwDyITHSgKCSWHJilKtkiTbcNSjOF1AMSV8GQIDAQAB",
