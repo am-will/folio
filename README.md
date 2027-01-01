@@ -1,14 +1,18 @@
 # Folio
 
-A local-first personal finance workspace for desktop Chrome. Folio opens as a full browser tab. Closing it locks the workspace and stops the extension’s analysis and scheduled work. No local server is needed for CSV imports, calculations or graphing.
+A local-first personal finance workspace for desktop Chrome. Track spending, explore budgets and ask a local model about your transactions. Folio opens in a full browser tab. Closing it locks the workspace and stops scheduled work. CSV imports, calculations and graphs work offline.
+
+**Preview build · 1.2.3** · [Download the unpacked extension](https://github.com/am-will/folio/archive/refs/tags/build-v1.2.3.zip) · [Build from source](#build-and-verify) · [Project history](docs/HISTORY.md)
+
+Bank feeds can return partial history. Compare the month with your bank statement before relying on totals. Keep personal statements, access tokens, backups and screenshots of real accounts out of public issues.
 
 ![Folio dashboard with fictional records](docs/overview.png)
 
 ## Install the extension
 
-1. Use the existing `dist` directory, or unzip **Folio.zip** into a permanent folder.
+1. Unzip the [1.2.3 extension archive](https://github.com/am-will/folio/archive/refs/tags/build-v1.2.3.zip) into a permanent folder. If you cloned the source, [build it first](#build-and-verify) and use the generated `dist` folder.
 2. Open `chrome://extensions` in desktop Chrome, enable **Developer mode** and choose **Load unpacked**. Select the folder that directly contains `manifest.json`.
-3. Pin the Folio toolbar icon. Explore the fictional demo, then select **Set up Folio**. You can create an offline workspace before connecting accounts or a model.
+3. Open Folio from Chrome’s extensions menu. Explore the fictional demo, then select **Set up Folio**. You can create an offline workspace before connecting accounts or a model.
 4. Store your recovery passphrase safely, or choose **Generate a recovery key instead** after enabling passkey setup. The generated key is shown only once. Enable **Set up a passkey** during onboarding, or go to **Settings → Security & backups → Add passkey**. A provider with WebAuthn PRF support is required for encrypted passkey unlock. Keep the passphrase or generated key to recover on another device.
    If your provider cannot save or verify a passkey, try **Preferred passkey method** with a different provider. Use the same provider for both prompts. A passkey entry in a password manager is only usable after Folio confirms verification.
 5. Download an encrypted backup before removing, reinstalling, or switching profiles. Restore into a fresh profile using **Set up Folio → Restore backup**. A passkey by itself cannot restore a lost database. If you generated a key, paste it into the passphrase field.
@@ -73,5 +77,5 @@ Browser tests launch disposable profiles using the unpacked extension. They use 
 
 ## Distribution status
 
-This is an unpacked test release. It has not been uploaded to the Chrome Web Store or tested with a real institution. Read the [release checklist](docs/RELEASE.md) before distributing to other people. Source is included for inspection. Choose an open-source license and a distribution identity before public publication. Third-party notices are bundled in `NOTICES.txt`. See [artwork and generation notes](docs/ART.md).
+This preview is distributed as an unpacked extension for desktop Chrome. Read the [release checklist](docs/RELEASE.md) for testing and distribution considerations. The source is public for inspection. No open-source license has been selected. The extension build includes third-party notices in `NOTICES.txt`. See the [artwork notes](docs/ART.md).
 

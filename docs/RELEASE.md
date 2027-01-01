@@ -1,6 +1,6 @@
 # Release checklist
 
-Folio 1.1 is an unpacked desktop Chrome test build. Distribution, signing and service deployment are separate owner decisions. No files in this repository contain a live Plaid or model credential.
+Folio is an unpacked desktop Chrome preview. Store distribution, signing and service deployment are separate owner decisions. Keep live credentials and personal records out of this repository.
 
 ## Local verification
 
